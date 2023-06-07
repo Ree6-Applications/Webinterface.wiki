@@ -51,3 +51,77 @@ Once we deployed our application we have the ability to use a custom subdomain!<
 Please visit [this page](https://www.netlify.com/blog/how-to-bring-a-subdomain-to-netlify-dns/) for more information about this.
 
 ## Backend
+After downloading the latest release file we just run it on our server/host machine!<br>
+Once the config has been created we stop the Backend again and configurate the config.<br>
+We will first need to enter our Discord credentials:
+
+![image](https://github.com/Ree6-Applications/Webinterface/assets/53257574/5ced49fc-aef9-406c-b034-664ff5f073fe)
+
+Once we set our Discord credentials we should continue to set our SQL entries and setup the Webinterface specific configuration.<br>
+We will need to set the ``discordRedirect`` to the url of our Frontend + ``/login``.<br>
+for me this would be ``https://backend-setup.netlify.app/login``.<br>
+The same value should be set for ``loginRedirect``.<br>
+At last we need to set the ``allowedDomains``, we recommend to use ``*.DOMAIN`` if using a custom subdomain.<br>
+
+For our example we are are going to use ``https://backend-setup.netlify.app/``, because we have not setuped a custom subdomain.<br>
+Your config should look like this:
+
+![image](https://github.com/Ree6-Applications/Webinterface/assets/53257574/c412a807-1175-44e0-af66-373dea0ea2e6)
+
+Once the config is done, we can just start the backend!<br>
+After starting we will need to setup our reverse proxy, as said we are using Cloudflare Tunnels in this case.<br>
+If you want to use Cloudflare Tunnels and have not yet installed it we recommend reading the official guide [here](https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/install-and-setup/tunnel-guide/remote/#1-create-a-tunnel)<br>
+
+Once the Tunnel has been created, we make a new subdomain pointing to our application.<br>
+We can check if it worked by just sending a get request to the domain.<br>
+You should get a responds like in the image from the server:
+
+![image](https://github.com/Ree6-Applications/Webinterface/assets/53257574/4280a2e4-2b90-4d07-bb0e-18afdc16c1c4)
+
+Now that we have a working subdomain we will need to set it in the Frontend.
+
+## Connecting the Frontend with the Backend
+To connect the Frontend with the Backend we will need to go into the code of the Frontend.<br>
+There is a file in ``src/lib/scripts/`` called ``constants.ts``.<br>
+
+In there we change this part:
+
+![image](https://github.com/Ree6-Applications/Webinterface/assets/53257574/b342c498-cdd1-4ff3-92c6-70d8f0dcafd0)
+
+To the domain of our backend!<br>
+For me this would be ``https://api.heav.lol``.<br>
+Once Netlify has deployed the change you should be all good to use the new Frontend!
+
+# Troubleshooting
+## Invalid OAuth2 redirect_uri
+This means you have not entered the login redirect in the OAuth2 settings on Discord.
+
+1. Go to the [Discord Developer Portal](https://discord.com/developers/applications) and sign in to your account.
+2. Once you're signed in, click on the "New Application" button in the top right corner of the screen.
+3. Select your Application
+4. In the left-hand menu, click on the "OAuth2" tab.
+5. Under the "OAuth2 Redirects" section, click the "Add Redirect" button.
+6. Copy & paste the Redirect Login URL into the text field.
+8. Click "Save changes" button.
+
+## How do I get my Client code and secret?
+1. Go to the [Discord Developer Portal](https://discord.com/developers/applications) and sign in to your account.
+2. Once you're signed in, click on the "New Application" button in the top right corner of the screen.
+3. Enter a name for your application and click the "Create" button.
+4. In the left-hand menu, click on the "OAuth2" tab.
+5. Copy the "Client ID" and "Client secret" and put them into the config file of the Backend.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
